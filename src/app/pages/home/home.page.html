@@ -1,0 +1,41 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Rick & Morty Móvil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (errorMsg()) {
+    <p style="padding: 16px;">{{ errorMsg() }}</p>
+  } @else if (characters().length === 0) {
+    <p style="padding: 16px;">Cargando personajes...</p>
+  } @else {
+    <ion-list>
+      @for (char of characters(); track char.id) {
+        <ion-item
+          [routerLink]="['/detail', char.id]"
+          button
+          detail="true"
+        >
+          <ion-avatar slot="start" style="display: flex; align-items: center; justify-content: center; background: #2a2a2e; color: #fff; font-weight: 600;">
+            @if (!failedImages()[char.id]) {
+              <img
+                [src]="char.image"
+                [alt]="char.name"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                (error)="onImgError($event, char)"
+              />
+            } @else {
+              <span>{{ char.name.charAt(0) }}</span>
+            }
+          </ion-avatar>
+          <ion-label>
+            <h2>{{ char.name }}</h2>
+            <p>ID: #{{ char.id }} • {{ char.species }} ({{ char.status }})</p>
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  }
+</ion-content>
